@@ -1,0 +1,1 @@
+"""Treasury Copilot demo ekranlari."""
