@@ -1,0 +1,17 @@
+{
+  "note": "Değerlendirme veri seti v1'den örnek kayıtlar (temsili). Tam set: ~300 QA + ~150 NL2SQL çifti, çift anotasyonla doğrulandı (KT1 teslimi, Ekim 2026).",
+  "qa_samples": [
+    { "id": "QA-0012", "question": "Yabancı para net genel pozisyon / özkaynak oranı en fazla kaç olabilir?", "reference": "Mutlak değer olarak %20'yi aşamaz.", "source": "KB-002" },
+    { "id": "QA-0047", "question": "LCR hangi sıklıkla hesaplanır ve asgari oran nedir?", "reference": "Haftalık hesaplanır; toplam LCR %100, YP LCR %80'in altına düşemez.", "source": "KB-003" },
+    { "id": "QA-0105", "question": "Limit aşımı durumunda hazine birimi ne yapmalıdır?", "reference": "Aynı gün Risk Yönetimi'ne bildirim ve aşımın kapatılması için aksiyon planı.", "source": "KB-004" },
+    { "id": "QA-0138", "question": "Teminat çağrıları hangi valörle karşılanır?", "reference": "Aynı gün valörle; nakit teminat öncelikle TL.", "source": "KB-005" },
+    { "id": "QA-0201", "question": "VaR hangi güven düzeyi ve elde tutma süresiyle ölçülür?", "reference": "%99 güven düzeyi, 1 günlük elde tutma süresi, günlük ölçüm.", "source": "KB-009" },
+    { "id": "QA-0266", "question": "Acil durum fonlama planı hangi seviyede aktive edilir?", "reference": "Kriz seviyesinde aktive edilir; alarm seviyesinde ikincil kaynaklar devreye alınır.", "source": "KB-011" }
+  ],
+  "nl2sql_samples": [
+    { "id": "SQL-0008", "question": "Bugünkü toplam DV01 nedir?", "sql": "SELECT SUM(dv01) FROM POZISYON_GUNLUK WHERE islem_tarihi = CURRENT_DATE;" },
+    { "id": "SQL-0021", "question": "Para birimi bazında nominal pozisyonları listele", "sql": "SELECT para_birimi, SUM(nominal_tutar) FROM POZISYON_GUNLUK WHERE islem_tarihi = CURRENT_DATE GROUP BY para_birimi;" },
+    { "id": "SQL-0054", "question": "Likidite tamponunun son 30 günlük ortalaması", "sql": "SELECT AVG(toplam_hqla) FROM LIKIDITE_TAMPON WHERE tarih >= CURRENT_DATE - INTERVAL '30 day';" },
+    { "id": "SQL-0090", "question": "1 aya kadar vadeli fonlama tutarı", "sql": "SELECT SUM(tutar) FROM FONLAMA_VADE WHERE vade_dilimi = '0-1A';" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "note": "İP3 kıyaslama sonuçları — temsili deney verisi (değerlendirme veri seti v1, ölçüm protokolü v1.0). Rakamlar demo amaçlıdır; nihai sonuçlar İP3 kapanış raporunda yayımlanacaktır.",
+    "eval_set": "v1 (~300 QA + ~150 NL2SQL çifti)",
+    "period": "Kasım 2026",
+    "targets": { "qa_accuracy": 90, "nl2sql_accuracy": 85, "hallucination_max": 2, "latency_max_s": 5, "citation_rate": 100 }
+  },
+  "baseline": [
+    { "model": "Qwen2.5-14B",      "params": "14B", "qa_accuracy": 76.4, "nl2sql_accuracy": 62.1, "hallucination": 5.2, "latency_s": 3.9, "citation_rate": 100, "shortlist": true },
+    { "model": "Mistral-Nemo-12B", "params": "12B", "qa_accuracy": 74.8, "nl2sql_accuracy": 60.3, "hallucination": 5.9, "latency_s": 3.4, "citation_rate": 100, "shortlist": true },
+    { "model": "Qwen2.5-7B",       "params": "7B",  "qa_accuracy": 71.9, "nl2sql_accuracy": 56.7, "hallucination": 7.1, "latency_s": 2.6, "citation_rate": 100, "shortlist": false },
+    { "model": "Llama-3.1-8B",     "params": "8B",  "qa_accuracy": 70.6, "nl2sql_accuracy": 54.2, "hallucination": 7.8, "latency_s": 2.8, "citation_rate": 100, "shortlist": false },
+    { "model": "Mistral-7B-v0.3",  "params": "7B",  "qa_accuracy": 68.3, "nl2sql_accuracy": 51.9, "hallucination": 8.4, "latency_s": 2.5, "citation_rate": 100, "shortlist": false }
+  ],
+  "lora_checkpoints": [
+    { "model": "Qwen2.5-14B",      "checkpoint": "lora-ckpt-2 (Kasım)", "qa_accuracy": 82.7, "nl2sql_accuracy": 71.4, "hallucination": 3.6, "latency_s": 4.0 },
+    { "model": "Mistral-Nemo-12B", "checkpoint": "lora-ckpt-2 (Kasım)", "qa_accuracy": 80.1, "nl2sql_accuracy": 68.9, "hallucination": 4.1, "latency_s": 3.5 }
+  ],
+  "error_categories": [
+    { "category": "Finansal terminoloji", "share": 31 },
+    { "category": "Sayısal akıl yürütme", "share": 27 },
+    { "category": "SQL şema eşleme", "share": 22 },
+    { "category": "Kaynak seçimi (retrieval)", "share": 12 },
+    { "category": "Diğer", "share": 8 }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "name": "Finansal Bilgi Tabanı v1",
+    "version": "1.0",
+    "indexed_at": "2026-11-28",
+    "chunk_count": 12,
+    "embedding_note": "Demo ortamında TF-IDF temsili; üretimde çok dilli embedding + Qdrant (bkz. RAG Tasarım Dokümanı v1.0)"
+  },
+  "chunks": [
+    {
+      "id": "KB-001",
+      "source": "TCMB Zorunlu Karşılıklar Tebliği (Özet Notu)",
+      "category": "Mevzuat",
+      "date": "2026-09",
+      "text": "Zorunlu karşılık oranları, bankaların tabi oldukları yükümlülük kalemlerine ve vade yapısına göre farklılaşır. Türk lirası mevduatta vade kısaldıkça oran yükselir. Zorunlu karşılık yükümlülükleri iki haftalık tesis dönemleri itibarıyla hesaplanır ve TCMB nezdindeki hesaplarda tesis edilir. Yükümlülüğün eksik tesis edilmesi halinde cezai faiz uygulanır."
+    },
+    {
+      "id": "KB-002",
+      "source": "Kambiyo Mevzuatı El Kitabı — Döviz Pozisyonu",
+      "category": "Mevzuat",
+      "date": "2026-08",
+      "text": "Yabancı para net genel pozisyon / özkaynak standart oranı, bankaların döviz kuru riskini sınırlamak amacıyla düzenlenmiştir. Bu oran mutlak değer olarak %20'yi aşamaz. Pozisyon hesabında bilanço içi döviz varlık ve yükümlülükleri ile vadeli döviz işlemleri birlikte dikkate alınır. Oran aşımlarında aykırılığın giderilmesi için süre tanınır ve tekrarında idari yaptırım uygulanır."
+    },
+    {
+      "id": "KB-003",
+      "source": "BDDK Likidite Karşılama Oranı Yönetmeliği (Özet)",
+      "category": "Mevzuat",
+      "date": "2026-07",
+      "text": "Likidite karşılama oranı (LCR), yüksek kaliteli likit varlıkların net nakit çıkışlarına bölünmesiyle hesaplanır. Konsolide ve konsolide olmayan bazda toplam LCR %100'ün, yabancı para LCR %80'in altına düşemez. Oranlar haftalık olarak hesaplanıp raporlanır. Hesaplamada stres senaryosu altında 30 günlük net nakit çıkışı esas alınır."
+    },
+    {
+      "id": "KB-004",
+      "source": "Hazine İşlemleri İç Politikası — Limit ve Yetkiler",
+      "category": "İç Politika",
+      "date": "2026-10",
+      "text": "Hazine birimi işlemleri, Yönetim Kurulu tarafından onaylanan limit setine tabidir. Döviz pozisyon limiti, faiz riski (DV01) limiti ve karşı taraf limitleri günlük olarak izlenir. Limit aşımı durumunda işlem yapan birim aynı gün içinde Risk Yönetimi'ne bildirim yapmak ve aşımın kapatılmasına yönelik aksiyon planı sunmakla yükümlüdür. Yeni ürün onayı olmadan türev işlem yapılamaz."
+    },
+    {
+      "id": "KB-005",
+      "source": "Hazine İşlemleri İç Politikası — Teminat Yönetimi",
+      "category": "İç Politika",
+      "date": "2026-10",
+      "text": "Türev işlemler için CSA kapsamında günlük teminat mutabakatı yapılır. Teminat çağrıları aynı gün valörle karşılanır; nakit teminat öncelikle TL, karşı taraf kabul ederse USD olarak verilir. Menkul kıymet teminatlarında iskonto (haircut) oranları teminat politikası ekinde tanımlanır. Mutabakat uyuşmazlıkları iki iş günü içinde çözülemezse üst yönetime raporlanır."
+    },
+    {
+      "id": "KB-006",
+      "source": "Ürün Kılavuzu — Döviz Swap İşlemleri",
+      "category": "Ürün",
+      "date": "2026-09",
+      "text": "Döviz swap işlemi, iki tarafın belirli bir vadede iki farklı para birimini başlangıç kuru ve vade kuru üzerinden değiştirmesini içerir. Swap puanı, iki para birimi arasındaki faiz farkını yansıtır. TCMB swap ihaleleri ile bankalararası swap piyasası likidite yönetiminin temel araçlarındandır. Swap işlemleri döviz pozisyon hesabında vadeli bacakları ile birlikte izlenir."
+    },
+    {
+      "id": "KB-007",
+      "source": "Ürün Kılavuzu — Forward ve Opsiyon",
+      "category": "Ürün",
+      "date": "2026-09",
+      "text": "Forward işlemler, ileri valörlü kur üzerinden yapılan kesin alım-satım taahhütleridir ve müşteri kur riskinin yönetiminde kullanılır. Opsiyon işlemlerinde alıcı prim öder ve kullanma hakkına sahiptir; satıcı yükümlülük üstlenir. Müşteri ile yapılan türev işlemlerde uygunluk testi ve ürün bilgilendirme formu zorunludur. Teslimatsız forward (NDF) işlemlerinde vade sonunda yalnızca fark takası yapılır."
+    },
+    {
+      "id": "KB-008",
+      "source": "Ürün Kılavuzu — Repo ve Ters Repo",
+      "category": "Ürün",
+      "date": "2026-08",
+      "text": "Repo işlemi, menkul kıymetin geri alım vaadiyle satışıdır ve kısa vadeli TL likidite yönetiminde kullanılır. BIST Repo-Ters Repo Pazarı ve TCMB açık piyasa işlemleri temel kanallardır. Repoya konu kıymetler üzerinde değerleme ve iskonto uygulanır. Gün içi likidite ihtiyacında TCMB bünyesindeki imkanlar ve bankalararası para piyasası birlikte değerlendirilir."
+    },
+    {
+      "id": "KB-009",
+      "source": "Risk Yönetimi Prosedürü — Piyasa Riski Ölçümü",
+      "category": "Risk",
+      "date": "2026-10",
+      "text": "Piyasa riski, riske maruz değer (VaR) yöntemiyle %99 güven düzeyi ve bir günlük elde tutma süresi varsayımıyla günlük olarak ölçülür. VaR modeli yılda en az bir kez geriye dönük testle (backtesting) doğrulanır. Faiz riski için durasyon ve DV01 analizleri, kur riski için senaryo analizleri uygulanır. Stres testleri çeyreklik dönemlerde yapılır ve sonuçlar Aktif-Pasif Komitesi'ne sunulur."
+    },
+    {
+      "id": "KB-010",
+      "source": "Aktif-Pasif Komitesi Çalışma Esasları",
+      "category": "İç Politika",
+      "date": "2026-09",
+      "text": "Aktif-Pasif Komitesi (APKO) haftalık toplanır; likidite durumu, faiz ve kur riski pozisyonları, fonlama planı ve limit kullanımları gözden geçirilir. Hazine birimi, toplantıya likidite tamponu, zorunlu karşılık tesis durumu ve vade merdiveni raporlarını sunar. Olağanüstü piyasa koşullarında komite başkanının çağrısıyla ad-hoc toplantı yapılabilir."
+    },
+    {
+      "id": "KB-011",
+      "source": "Acil Durum Fonlama Planı (Özet)",
+      "category": "Risk",
+      "date": "2026-06",
+      "text": "Likidite stres göstergeleri üç seviyeli erken uyarı sistemine bağlıdır: izleme, alarm ve kriz. Alarm seviyesinde ikincil likidite kaynakları devreye alınır; kriz seviyesinde acil durum fonlama planı aktive edilir ve TCMB imkanları dahil tüm kaynaklar kullanım sırasına göre devreye girer. Plan yılda bir kez test edilir ve sonuçları Yönetim Kurulu'na raporlanır."
+    },
+    {
+      "id": "KB-012",
+      "source": "Hazine Veri Sözlüğü — Pozisyon Tabloları",
+      "category": "Veri",
+      "date": "2026-11",
+      "text": "POZISYON_GUNLUK tablosu; islem_tarihi, portfoy_kodu, enstruman_tipi, para_birimi, nominal_tutar, piyasa_degeri ve dv01 alanlarını içerir. LIKIDITE_TAMPON tablosu yüksek kaliteli likit varlık stokunu, FONLAMA_VADE tablosu vade merdivenini tutar. NL2SQL sorgu motoru bu şema üzerinde çalışacak şekilde tasarlanmıştır; tablo ve alan adları veri sözlüğünde sürümlenir."
+    }
+  ]
+}
